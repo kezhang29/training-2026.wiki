@@ -95,7 +95,9 @@
 
    <img width="860" alt="image" src="https://github.com/user-attachments/assets/749d98b2-2e7a-4613-a84e-d3e00d619093" />
 
-9. Team reviews and merges it into main
+9. Add a short description to your PR! This could be a short high-level summary of the functionality added or changed or how to test it on the robot. Add "Closes/Resolves #IssueNumber" if it is linked to a specific issue. 
+
+10. Team reviews and merges it into main
 
    <img width="524" alt="image" src="https://github.com/user-attachments/assets/06005818-3133-44d4-be98-334ac8ccd98f" />
 
