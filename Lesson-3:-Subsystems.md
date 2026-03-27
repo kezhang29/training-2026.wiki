@@ -8,8 +8,8 @@ Think of each subsystem as a _self-contained box_ that manages a specific robot 
 
 Some examples of subsystems are:
 
-<img width="543" height="407" alt="Screenshot 2026-03-27 at 3 02 24 PM" src="https://github.com/user-attachments/assets/23bd8ce4-e4ee-47e2-b9ae-0a06c978f285" />
-<img width="258" height="162" alt="Screenshot 2026-03-27 at 3 04 42 PM" src="https://github.com/user-attachments/assets/dab0b7c2-f549-4bff-bb4d-5b17de9e30bd" />
+<img width="400" height="400" alt="Screenshot 2026-03-27 at 3 02 24 PM" src="https://github.com/user-attachments/assets/23bd8ce4-e4ee-47e2-b9ae-0a06c978f285" />
+<img width="400" height="400" alt="Screenshot 2026-03-27 at 3 04 42 PM" src="https://github.com/user-attachments/assets/dab0b7c2-f549-4bff-bb4d-5b17de9e30bd" />
 
 
 ## PID Control and Tuning
