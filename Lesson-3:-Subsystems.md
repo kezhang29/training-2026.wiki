@@ -9,7 +9,9 @@ Think of each subsystem as a _self-contained box_ that manages a specific robot 
 Some examples of subsystems are:
 
 <img width="400" height="300" alt="Screenshot 2026-03-27 at 3 02 24 PM" src="https://github.com/user-attachments/assets/23bd8ce4-e4ee-47e2-b9ae-0a06c978f285" />
-<img width="400" height="300" alt="Screenshot 2026-03-27 at 3 04 42 PM" src="https://github.com/user-attachments/assets/dab0b7c2-f549-4bff-bb4d-5b17de9e30bd" />
+<img width="400" height="300" alt="Screenshot 2026-03-27 at 3 04 42 PM" src="https://github.com/user-attachments/assets/dab0b7c2-f549-4bff-bb4d-5b17de9e
+<img width="489" height="309" alt="Screenshot 2026-03-27 at 3 11 18 PM" src="https://github.com/user-attachments/assets/6931b7cb-c24d-4b7d-845d-3a188eedc37a" />
+30bd" />
 
 
 ## PID Control and Tuning
