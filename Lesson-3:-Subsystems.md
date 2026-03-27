@@ -11,7 +11,7 @@ Some examples of subsystems are:
 <img width="400" height="300" alt="Screenshot 2026-03-27 at 3 02 24 PM" src="https://github.com/user-attachments/assets/23bd8ce4-e4ee-47e2-b9ae-0a06c978f285" />
 <img width="400" height="300" alt="Screenshot 2026-03-27 at 3 04 42 PM" src="https://github.com/user-attachments/assets/10e3f43c-f36f-42fd-95eb-2a045ccbc060" />
 <img width="400" height="300" alt="Screenshot 2026-03-27 at 3 11 18 PM" src="https://github.com/user-attachments/assets/6eaa6c8a-05f4-4f96-b76a-b62b48510b36" />
-<img width="400" height="400" alt="Screenshot 2026-03-27 at 3 15 59 PM" src="https://github.com/user-attachments/assets/b92e3fde-7da5-40b7-9cb2-fc6c01a1605b" />
+<img width="400" height="300" alt="Screenshot 2026-03-27 at 3 15 59 PM" src="https://github.com/user-attachments/assets/b92e3fde-7da5-40b7-9cb2-fc6c01a1605b" />
 
 ## PID Control and Tuning
 
