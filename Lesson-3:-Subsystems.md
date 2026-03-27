@@ -6,6 +6,8 @@ Think of each subsystem as a _self-contained box_ that manages a specific robot 
 - Improve readability
 - Makes testing easier
 
+Some examples of subsystems are 
+
 ## PID Control and Tuning
 
 Many mechanisms (like an arm or wrist) need to move precisely to a target position or speed. A PID controller helps do that by adjusting the motor output based on how far off the target it is (error).
