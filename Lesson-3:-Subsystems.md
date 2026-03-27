@@ -7,6 +7,7 @@ Think of each subsystem as a _self-contained box_ that manages a specific robot 
 - Makes testing easier
 
 Some examples of subsystems are 
+
 <img width="546" height="401" alt="Screenshot 2026-03-27 at 3 01 01 PM" src="https://github.com/user-attachments/assets/6595f216-bf83-41f0-93c3-4a89d9ee0219" />
 indexer
 ## PID Control and Tuning
