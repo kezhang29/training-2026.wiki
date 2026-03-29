@@ -69,7 +69,7 @@ A control mode in CTRE TalonFX motor controllers that:
 
 ## Architecture Overview
  
-Instead of each subsystem having its own `IO` interface and `IOTalonFX` / `IOSim` classes, we use a **shared, centralized motor abstraction**. One set of hardware classes handles all mechanisms.
+Instead of each subsystem having its own `IO` interface and `IOTalonFX` / `IOSim` classes, we use a **shared, motor abstraction**. One set of hardware classes handles all mechanisms.
  
 ```
 FlywheelLeft / HoodLeft / TurretRight / GroundPivot / ...
@@ -92,7 +92,7 @@ MotorTalonFX    MotorSim
 (real robot)    (simulation)
 ```
  
-`MotorSubsystem` automatically picks the right implementation at startup — **no manual swapping in `RobotContainer`**.
+`MotorSubsystem` automatically picks the right implementation at startup so **no manual swapping in `RobotContainer`**.
 
 ### Why This Structure?
 
