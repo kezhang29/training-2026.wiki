@@ -25,7 +25,7 @@ Many mechanisms (like a hood or turret) need to move precisely to a target posit
 | **Integral** | `kI` | Fixes small long-term errors that P alone can't resolve (e.g. friction). |
 | **Derivative** | `kD` | Reacts to how fast error is changing and smooths motion and reduces overshoot. |
  
-We also use **feedforward** terms to proactively compensate for known forces:
+We also use **feedforward** terms to compensate for known forces:
  
 | Term | Constant | What It Does |
 |---|---|---|
