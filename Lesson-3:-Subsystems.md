@@ -17,15 +17,23 @@ Some examples of subsystems are:
 
 Many mechanisms (like a hood or turret) need to move precisely to a target position or speed. A PID controller adjusts motor output based on the difference between the current state and the goal, called **error**.
 
-### What is PID?
-
-PID stands for these 3 aspects:
-
-- **P** (Proportional): Bigger error = bigger correction
-- **I** (Integral): Helps fix small long-term errors (like friction)
-- **D** (Derivative): Reacts to how fast the error is changing (helps smooth things)
-
-The tunable constants kP, kI, and kD represent how much the controller will move based on each aspect.
+### PID Terms
+ 
+| Term | Constant | What It Does |
+|---|---|---|
+| **Proportional** | `kP` | Bigger error → bigger correction. The main driving force. |
+| **Integral** | `kI` | Fixes small long-term errors that P alone can't resolve (e.g. friction). |
+| **Derivative** | `kD` | Reacts to how fast error is changing — smooths motion and reduces overshoot. |
+ 
+We also use **feedforward** terms to proactively compensate for known forces:
+ 
+| Term | Constant | What It Does |
+|---|---|---|
+| **Static friction** | `kS` | Minimum voltage to overcome static friction |
+| **Velocity** | `kV` | Voltage needed to hold a given velocity |
+| **Acceleration** | `kA` | Voltage needed to accelerate |
+| **Gravity** | `kG` | Voltage needed to hold against gravity |
+ 
 
 ### Why Tune PID?
 
