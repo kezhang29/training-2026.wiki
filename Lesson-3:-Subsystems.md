@@ -152,6 +152,119 @@ MotorConfig follower = getMotorConfig().toBuilder()
     .FOLLOWER_ALIGNMENT(MotorAlignmentValue.Opposed) // spins opposite direction
     .build();
 ```
+---
+ 
+### `MotorTalonFX`
+ 
+**`lib/superstructure/MotorTalonFX.java`**
+ 
+The **real hardware implementation** of `MotorIO`. Runs on the actual robot.
+ 
+What it does:
+- Creates the `TalonFX` object and applies the config from `MotorConfig`
+- Registers Phoenix 6 status signals (`positionSignal`, `velocitySignal`, etc.) at **100 Hz**
+- Refreshes all signals each `periodic()` and writes values into the parent `MotorIO` fields
+- Sends control requests (`VoltageOut`, `VelocityVoltage`, `DynamicMotionMagicVoltage`, etc.) when commanded
+ 
+```java
+// Inside MotorTalonFX.periodic():
+BaseStatusSignal.refreshAll(
+    positionSignal, velocitySignal, appliedVoltageSignal, ...);
+ 
+position  = positionSignal.getValue();
+velocity  = velocitySignal.getValue();
+connected = BaseStatusSignal.isAllGood(positionSignal, velocitySignal, appliedVoltageSignal);
+```
+ 
+**With a CANcoder:** Pass an `Optional<CANcoderConfig>` to the constructor. The TalonFX is automatically set up for `RemoteCANcoder` position fusion and the absolute position is logged separately.
+ 
+---
+ 
+### `MotorWithFollowerTalonFX`
+ 
+**`lib/superstructure/MotorWithFollowerTalonFX.java`**
+ 
+Extends `MotorTalonFX` to add one or more follower motors. Followers are locked via CTRE's `Follower` control request (they mirror the lead automatically) and have their signals logged separately.
+ 
+```java
+new MotorWithFollowerTalonFX(leadConfig, new MotorConfig[] { followerConfig })
+```
+ 
+You only ever command the lead motor — the follower tracks it automatically.
+ 
+---
+ 
+### `MotorSim`
+ 
+**`lib/superstructure/MotorSim.java`**
+ 
+The **simulation implementation** of `MotorIO`. Uses WPILib's `TrapezoidProfile` to simulate movement toward a goal without any real hardware.
+ 
+```java
+// Reads MotionMagic constraints from the same MotorConfig — keep them reasonable!
+profile = new TrapezoidProfile(
+    new TrapezoidProfile.Constraints(
+        config.TALONFX_CONFIG().MotionMagic.MotionMagicCruiseVelocity,
+        config.TALONFX_CONFIG().MotionMagic.MotionMagicAcceleration));
+```
+ 
+> `MotorSim` uses the **same `MotorConfig`** as the real motor, so your Motion Magic constraints affect sim behavior. If `CruiseVelocity` and `Acceleration` are `0`, the mechanism won't move in sim.
+ 
+---
+ 
+### `MotorSubsystem`
+ 
+**`lib/superstructure/MotorSubsystem.java`**
+ 
+The glue layer between high-level commands and the `MotorIO` backend. It stores the **desired goal** and dispatches the right call to IO each cycle.
+ 
+#### Control Modes
+ 
+```java
+protected enum Mode {
+    VOLTAGE,          // direct voltage output
+    VELOCITY,         // velocity PID
+    POSITION,         // Motion Magic position
+    POSITION_VOLTAGE, // PositionVoltage request (no profile)
+    COAST,            // coast mode
+    NONE              // do nothing (initial state)
+}
+```
+ 
+When you call `setPosition(angle)`, it sets `controlMode = Mode.POSITION` and stores `goalPosition`. On the next `periodic()`, it calls `io.setPosition(goalPosition)`. **Commands just set goals — IO executes them every loop cycle.**
+ 
+#### Automatic Sim / Real Selection
+ 
+```java
+public MotorSubsystem(MotorConfig motorConfig) {
+    this(RobotBase.isSimulation()
+        ? new MotorSim(motorConfig)
+        : new MotorTalonFX(motorConfig));
+}
+```
+ 
+> You don't switch IO implementations in `RobotContainer`. `MotorSubsystem` picks real or sim automatically at startup.
+ 
+---
+ 
+### `AngularSubsystem` & `LinearSubsystem`
+ 
+**`lib/superstructure/AngularSubsystem.java`** · **`lib/superstructure/LinearSubsystem.java`**
+ 
+Thin intermediary classes — your actual subsystem extends one of these, not `MotorSubsystem` directly.
+ 
+| Class | Use For | Extra Methods |
+|---|---|---|
+| `AngularSubsystem` | Rotational mechanisms: flywheels, turrets, pivots | None — semantic distinction only |
+| `LinearSubsystem` | Linear mechanisms: hood lead screw, elevators | `getLinearPosition()`, `getLinearVelocity()` |
+ 
+`LinearSubsystem` adds helpers that convert rotations → meters based on your gear ratio:
+ 
+```java
+public Distance getLinearPosition() {
+    return Meters.of(getPosition().in(Rotations));
+}
+```
 
 
 ### File 1 - `Wrist.java`
