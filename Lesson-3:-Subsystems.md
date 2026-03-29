@@ -21,9 +21,9 @@ Many mechanisms (like a hood or turret) need to move precisely to a target posit
  
 | Term | Constant | What It Does |
 |---|---|---|
-| **Proportional** | `kP` | Bigger error → bigger correction. The main driving force. |
+| **Proportional** | `kP` | Bigger error corresponds to bigger correction. |
 | **Integral** | `kI` | Fixes small long-term errors that P alone can't resolve (e.g. friction). |
-| **Derivative** | `kD` | Reacts to how fast error is changing — smooths motion and reduces overshoot. |
+| **Derivative** | `kD` | Reacts to how fast error is changing and smooths motion and reduces overshoot. |
  
 We also use **feedforward** terms to proactively compensate for known forces:
  
