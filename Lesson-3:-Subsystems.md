@@ -107,7 +107,7 @@ It holds the current state as fields that implementations update during `periodi
 ```java
 public abstract class MotorIO {
     // State — written by implementations, read by MotorSubsystem
-    protected Angle position          = Rotations.of(0.0);
+    protected Angle position = Rotations.of(0.0);
     protected AngularVelocity velocity = RotationsPerSecond.of(0.0);
     protected Voltage appliedVoltage;
     protected Current supplyCurrent;
