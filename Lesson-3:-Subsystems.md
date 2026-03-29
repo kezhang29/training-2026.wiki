@@ -43,7 +43,7 @@ Read [Lesson 5](https://github.com/kezhang29/training-2026/wiki/Lesson-5:-Contro
 
 ## CTRE Talon FX Motor
 
-<img src="https://store.ctr-electronics.com/cdn/shop/files/Kraken_X60_brushless_motor_powered_by_Talon_FX_5.png?v=1733770224&width=1445" alt="Kraken X60" width="500">
+![Kraken_X60_brushless_motor_powered_by_Talon_FX_1](https://github.com/user-attachments/assets/beed08d6-fbe1-4828-82d2-b5fcb07cd67c)
 
 - Smart motor controller with integrated encoder (can translate mechanical motion into code representing an angle, position, speed, etc)
 - Supports advanced features:
