@@ -15,8 +15,7 @@ Some examples of subsystems are:
 
 ## PID Control and Tuning
 
-
-Many mechanisms (like an arm or wrist) need to move precisely to a target position or speed. A PID controller helps do that by adjusting the motor output based on how far off the target it is (error).
+Many mechanisms (like a hood or turret) need to move precisely to a target position or speed. A PID controller adjusts motor output based on the difference between the current state and the goal — called **error**.
 
 ### What is PID?
 
