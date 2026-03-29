@@ -67,13 +67,32 @@ A control mode in CTRE TalonFX motor controllers that:
 - Controls velocity and acceleration
 - Has built-in control so it is not needed to manually write PID loops
 
-## Code Overview
-
-For each subsystem (e.g. Wrist), you may see:
-
-![image](https://github.com/user-attachments/assets/8c878868-d375-40d1-a6f0-0689bb007184)
-
-> Each plays a different role to make code clean, testable, and adaptable.
+## Architecture Overview
+ 
+Instead of each subsystem having its own `IO` interface and `IOTalonFX` / `IOSim` classes, we use a **shared, centralized motor abstraction**. One set of hardware classes handles all mechanisms.
+ 
+```
+FlywheelLeft / HoodLeft / TurretRight / GroundPivot / ...
+        │
+        │  extends
+        ▼
+AngularSubsystem  or  LinearSubsystem
+        │
+        │  extends
+        ▼
+    MotorSubsystem
+        │
+        │  uses
+        ▼
+    MotorIO  (abstract)
+       / \
+      /   \
+     ▼     ▼
+MotorTalonFX    MotorSim
+(real robot)    (simulation)
+```
+ 
+`MotorSubsystem` automatically picks the right implementation at startup — **no manual swapping in `RobotContainer`**.
 
 ### Why This Structure?
 
