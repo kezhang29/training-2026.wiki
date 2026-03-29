@@ -126,6 +126,32 @@ public abstract class MotorIO {
     public abstract void resetPosition(Distance newPosition);
 }
 ```
+### `MotorConfig`
+ 
+**`lib/superstructure/MotorConfig.java`**
+ 
+A Lombok `@Builder` record that bundles everything needed to set up a motor. You build one per motor (and one per follower) inside the subsystem's static factory method.
+ 
+```java
+MotorConfig config = MotorConfig.builder()
+    .NAME("Ground Pivot")           // used for logging key prefix
+    .ID(14)                         // CAN ID
+    .BUS(new CANBus("Left Superstructure"))
+    .TALONFX_CONFIG(tc)             // TalonFXConfiguration with PID gains
+    .LOG_UNIT(Degrees)              // optional — Rotations by default
+    .FOC(true)                      // optional — true by default
+    .build();
+```
+ 
+For followers, use `.toBuilder()` to copy the lead config and change only what differs:
+ 
+```java
+MotorConfig follower = getMotorConfig().toBuilder()
+    .NAME("Flywheel Left Follower")
+    .ID(34)
+    .FOLLOWER_ALIGNMENT(MotorAlignmentValue.Opposed) // spins opposite direction
+    .build();
+```
 
 
 ### File 1 - `Wrist.java`
