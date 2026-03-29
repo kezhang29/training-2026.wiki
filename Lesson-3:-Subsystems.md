@@ -33,12 +33,13 @@ We also use **feedforward** terms to proactively compensate for known forces:
 | **Velocity** | `kV` | Voltage needed to hold a given velocity |
 | **Acceleration** | `kA` | Voltage needed to accelerate |
 | **Gravity** | `kG` | Voltage needed to hold against gravity |
- 
 
 ### Why Tune PID?
 
 - If the values are too low: system may be too slow or never reach the goal
 - If too high: system may overshoot or oscillate wildly
+
+Read [Lesson 5](https://github.com/kezhang29/training-2026/wiki/Lesson-5:-Control-Systems-(Extra)) for more information.
 
 ## CTRE Talon FX Motor
 
