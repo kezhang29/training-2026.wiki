@@ -94,12 +94,39 @@ MotorTalonFX    MotorSim
  
 `MotorSubsystem` automatically picks the right implementation at startup so **no manual swapping in `RobotContainer`**.
 
-### Why This Structure?
+## Class Reference
+ 
+### `MotorIO` (Abstract)
+ 
+**`lib/superstructure/MotorIO.java`**
+ 
+The shared contract between the high-level subsystem logic and the actual hardware (or simulation). Every motor backend must implement it.
+ 
+It holds the current state as fields that implementations update during `periodic()`:
+ 
+```java
+public abstract class MotorIO {
+    // State — written by implementations, read by MotorSubsystem
+    protected Angle position          = Rotations.of(0.0);
+    protected AngularVelocity velocity = RotationsPerSecond.of(0.0);
+    protected Voltage appliedVoltage;
+    protected Current supplyCurrent;
+    protected Current statorCurrent;
+    protected Temperature temperature;
+    protected boolean connected = false;
+ 
+    // Abstract methods every implementation must provide
+    public abstract void setVoltage(Voltage goalVoltage);
+    public abstract void setVelocity(AngularVelocity goalVelocity);
+    public abstract void setPosition(Angle goalPosition);
+    public abstract void setPosition(Distance goalPosition);   // for elevators
+    public abstract void setPositionVoltage(Angle goalPosition);
+    public abstract void setCoast();
+    public abstract void resetPosition(Angle newPosition);
+    public abstract void resetPosition(Distance newPosition);
+}
+```
 
-- Makes it easier to switch between real robot and simulation
-- Supports hardware abstraction
-- Enables unit testing without needing the robot
-- Encourages clean separation of logic
 
 ### File 1 - `Wrist.java`
 
