@@ -370,6 +370,9 @@ public abstract class Hood extends LinearSubsystem {
 }
 ```
 
+---
+
+
 ### Checklist for adding a new subsystem
  
 1. Decide: angular or linear mechanism? → extend `AngularSubsystem` or `LinearSubsystem`
@@ -378,6 +381,9 @@ public abstract class Hood extends LinearSubsystem {
 4. If you need followers, use `MotorWithFollowerTalonFX` and build follower configs with `.toBuilder()`
 5. Override any methods that need mechanism-specific behavior (e.g. clamp limits, coast on zero)
 6. Test in simulation before running on real hardware
+
+---
+
 
 ## Task for This Lesson
 
