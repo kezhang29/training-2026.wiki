@@ -265,7 +265,119 @@ public Distance getLinearPosition() {
     return Meters.of(getPosition().in(Rotations));
 }
 ```
+## Real Code Examples
+ 
+### Simple Angular Subsystem: `GroundPivot`
+ 
+```java
+public class GroundPivot extends AngularSubsystem {
+    public GroundPivot() {
+        super(getMotorConfig()); // MotorSubsystem auto-picks real or sim
+    }
+ 
+    public static MotorConfig getMotorConfig() {
+        TalonFXConfiguration tc = new TalonFXConfiguration();
+        tc.Slot0.kS = 0.33;
+        tc.Slot0.kV = 5.0;
+        tc.Slot0.kP = 8.0;
+        tc.Slot0.kI = 30.0;
+        tc.Slot0.GravityType = GravityTypeValue.Elevator_Static;
+        tc.MotionMagic.MotionMagicCruiseVelocity = 0.5;
+        tc.MotionMagic.MotionMagicAcceleration   = 10.0;
+        tc.MotorOutput.NeutralMode = NeutralModeValue.Brake;
+        tc.CurrentLimits.StatorCurrentLimit = 80.0;
+        tc.Feedback.SensorToMechanismRatio = 36.0; // 36:1 gear reduction
+ 
+        return MotorConfig.builder()
+            .NAME("Ground Pivot")
+            .ID(14)
+            .BUS(new CANBus("Left Superstructure"))
+            .LOG_UNIT(Degrees)
+            .TALONFX_CONFIG(tc)
+            .build();
+    }
+}
+```
 
+---
+
+### Follower Motors + Behavior Override — `FlywheelLeft`
+ 
+The flywheel has a lead and a follower motor. It also overrides `setVelocity()` to coast instead of holding zero RPM, since actively braking a spinning flywheel to zero is bad for the mechanism.
+ 
+```java
+public class FlywheelLeft extends AngularSubsystem {
+    public FlywheelLeft() {
+        super(getIO());
+    }
+ 
+    // Manually pick between real (with follower) and sim
+    private static MotorIO getIO() {
+        if (RobotBase.isReal()) {
+            return new MotorWithFollowerTalonFX(
+                getMotorConfig(), new MotorConfig[] { getFollowerConfig() });
+        } else {
+            return new MotorSim(getMotorConfig());
+        }
+    }
+ 
+    public static MotorConfig getMotorConfig() { /* ... */ }
+ 
+    // Follower config — copy lead, change ID and alignment
+    public static MotorConfig getFollowerConfig() {
+        return getMotorConfig().toBuilder()
+            .NAME("Flywheel Left Follower")
+            .ID(34)
+            .FOLLOWER_ALIGNMENT(MotorAlignmentValue.Opposed) // spins opposite
+            .build();
+    }
+ 
+    // Override: coast instead of commanding zero velocity
+    @Override
+    public void setVelocity(AngularVelocity goalVelocity) {
+        if (goalVelocity.equals(RotationsPerSecond.zero())) {
+            setCoast();
+            this.goalVelocity = RotationsPerSecond.zero();
+        } else {
+            super.setVelocity(goalVelocity);
+        }
+    }
+}
+```
+
+---
+ 
+### Linear Mechanism with Angle Conversion: `Hood`
+ 
+The hood uses a lead screw, so position is physically linear (inches) but we command it with an angle. The `Hood` base class overrides `setPosition(Angle)` to convert angle → lead screw distance using the law of cosines, then clamps to physical limits before calling `setPositionVoltage`.
+ 
+```java
+public abstract class Hood extends LinearSubsystem {
+    public static final Distance UPPER_LIMIT = Inches.of(2.7);
+    public static final Distance LOWER_LIMIT = Inches.of(0.0);
+ 
+    @Override
+    public void setPosition(Angle hoodAngle) {
+        Distance goalDist = hoodAngleToLeadScrewInches(hoodAngle);
+        Distance clamped = Meters.of(
+            MathUtil.clamp(goalDist.in(Meters),
+                LOWER_LIMIT.in(Meters), UPPER_LIMIT.in(Meters)));
+        super.setPositionVoltage(clamped); // PositionVoltage (no motion profile)
+    }
+ 
+    // Converts a desired hood angle → lead screw extension (law of cosines)
+    public static Distance hoodAngleToLeadScrewInches(Angle hoodAngle) { /* ... */ }
+}
+```
+
+### Checklist for adding a new subsystem
+ 
+1. Decide: angular or linear mechanism? → extend `AngularSubsystem` or `LinearSubsystem`
+2. Build a `MotorConfig` with your CAN ID, bus, and `TalonFXConfiguration` (with PID gains and Motion Magic constraints)
+3. Call `super(getMotorConfig())` in the constructor
+4. If you need followers, use `MotorWithFollowerTalonFX` and build follower configs with `.toBuilder()`
+5. Override any methods that need mechanism-specific behavior (e.g. clamp limits, coast on zero)
+6. Test in simulation before running on real hardware
 
 ## Task for This Lesson
 
